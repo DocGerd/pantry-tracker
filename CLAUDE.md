@@ -147,6 +147,20 @@ force-pushing — those rules are not restated here. Repo-specific:
   whose message merely *mentions* the merge command is blocked. Write the
   message to a file with the **Write tool** and use `git commit -F <file>` —
   that command text is clean.
+- `.claude/hooks/block-lockfile-edits.sh` rejects Edit/Write/MultiEdit on
+  `app/gradle.lockfile` (fail-closed) — regenerate it with `--write-locks`.
+- `.claude/hooks/block-gradle-wrapper-pin.sh` rejects any `./gradlew wrapper`
+  (even bare) lacking `--gradle-distribution-sha256-sum` in the same command —
+  regeneration otherwise drops the SHA pin.
+
+### Project skills & agents
+
+- Skills (`.claude/skills/`): `pr-review`, `post-finding` (see PR review),
+  `release` (cut a release — wraps SHIPPING.md §B), `verify-mermaid`,
+  `milestone-start`, `wrap`.
+- Review agents (`.claude/agents/`): `compose-ui-reviewer` (ui/ changes),
+  `kotlin-coroutines-reviewer` (coroutine/ViewModel code),
+  `android-test-environment-reviewer` (`app/src/test/` changes).
 
 ### detekt config: list keys REPLACE, not merge
 
@@ -189,8 +203,9 @@ Full one-time setup: [`docs/release/SHIPPING.md`](docs/release/SHIPPING.md) §B.
 
 ### Release process
 
-See [`docs/release/SHIPPING.md`](docs/release/SHIPPING.md). The v1 path is
-section B (sideload of release APK). Two non-obvious bits:
+See [`docs/release/SHIPPING.md`](docs/release/SHIPPING.md); the `release`
+skill drives it. The v1 path is section B (sideload of release APK). Two
+non-obvious bits:
 
 - **Dependency lockfile**: `app/gradle.lockfile` is **tracked on `develop`**
   per Gradle's "lockfiles should be checked in to source control" guidance;
@@ -217,14 +232,16 @@ app/                            # the Android :app module
     data/remote/                # Ktor client for Open Food Facts (OffApiClient)
     di/                         # AppContainer — manual constructor wiring (no Hilt in v1)
     repository/                 # ProductRepository — wraps DAO + OFF fallback
-    ui/                         # Compose screens (home, scan, detail) + theme
+    ui/                         # Compose screens (home, scan, detail, buylist), common/ shared widgets + helpers, theme
     util/                       # small cross-cutting helpers
     MainActivity.kt, PantryTrackerApp.kt, PantryTrackerNavGraph.kt
 docs/
   adr/                          # Architecture Decision Records (backfill track)
   architecture/                 # arc42 — load-bearing for design-decision context
+  brand/, images/               # brand assets (hero.svg) + README screenshots
   release/SHIPPING.md           # release procedure + gotchas
   security/                     # dated security review notes (e.g. 2026-05-17)
+  security-posture.md           # living security posture, accept-risk decisions, Scorecard notes
   superpowers/specs/            # design specs incl. v1 kitchen-inventory-design.md
   superpowers/plans/            # dated implementation plans
   uat/                          # UAT checklist used for v1 sign-off
@@ -459,9 +476,9 @@ restructured to make the lesson load-bearing on its own.*
   `:app` project configs via `resolutionStrategy.eachDependency` in
   `app/build.gradle.kts`; (2) the root buildscript/plugin classpath via
   `buildscript { configurations.classpath { resolutionStrategy.force(…) } }` in
-  `build.gradle.kts`, which is forceable despite what `docs/security-posture.md`
-  says; (3) genuinely blocked, so accept-risk (e.g. the KGP alert, where the force
-  resolves but leaks a prerelease `kotlin-stdlib` into `debugRuntimeClasspath` and
+  `build.gradle.kts`, which is forceable — the netty section of
+  `docs/security-posture.md` claims otherwise (wrong; #294); (3) genuinely
+  blocked, so accept-risk (e.g. the KGP alert, where the force resolves but leaks a prerelease `kotlin-stdlib` into `debugRuntimeClasspath` and
   breaks dependency locking). A resolution pin expires: new advisories can move
   the vulnerable range up to include the pinned version, so re-derive the current
   first-patched version instead of trusting the alert's `first_patched_version`.
