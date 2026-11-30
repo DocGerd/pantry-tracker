@@ -477,8 +477,8 @@ restructured to make the lesson load-bearing on its own.*
   `app/build.gradle.kts`; (2) the root buildscript/plugin classpath via
   `buildscript { configurations.classpath { resolutionStrategy.force(…) } }` in
   `build.gradle.kts`, which is forceable — the netty section of
-  `docs/security-posture.md` claims otherwise (wrong; #294); (3) genuinely blocked, so accept-risk (e.g. the KGP alert, where the force
-  resolves but leaks a prerelease `kotlin-stdlib` into `debugRuntimeClasspath` and
+  `docs/security-posture.md` claims otherwise (wrong; #294); (3) genuinely
+  blocked, so accept-risk (e.g. the KGP alert, where the force resolves but leaks a prerelease `kotlin-stdlib` into `debugRuntimeClasspath` and
   breaks dependency locking). A resolution pin expires: new advisories can move
   the vulnerable range up to include the pinned version, so re-derive the current
   first-patched version instead of trusting the alert's `first_patched_version`.
