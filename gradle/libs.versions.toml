@@ -1,30 +1,30 @@
 [versions]
-agp = "9.2.1"
-kotlin = "2.3.21"
-ksp = "2.3.8"
-coreKtx = "1.18.0"
+agp = "9.5.3"
+kotlin = "2.5.0"
+ksp = "2.3.16"
+coreKtx = "1.20.0"
 lifecycle = "2.10.0"
 activityCompose = "1.13.0"
-composeBom = "2026.05.01"
-room = "2.8.4"
+composeBom = "2026.12.00"
+room = "2.8.5"
 coroutines = "1.11.0"
-datetime = "0.8.0"
+datetime = "0.9.0"
 junit = "4.13.2"
-robolectric = "4.16.1"
+robolectric = "4.18.1"
 turbine = "1.2.1"
 androidxJunit = "1.3.0"
 androidxTestCore = "1.7.0"
 espresso = "3.7.0"
 composeUiTest = "1.6.8"
-navigationCompose = "2.9.8"
+navigationCompose = "2.10.2"
 camerax = "1.6.1"
 mlkitBarcodeScanning = "17.3.0"
 detekt = "1.23.8"
-ktor = "3.5.0"
-kotlinxSerialization = "1.11.0"
-coil = "3.4.0"
+ktor = "3.6.3"
+kotlinxSerialization = "1.13.0"
+coil = "3.7.0"
 # Transitive via CameraX / ML Kit; pinned by a constraint in app/build.gradle.kts.
-guava = "33.7.2-android"
+guava = "33.8.0-android"
 # Jazzer JVM fuzzing — JUnit 5 driver. Pulls in jazzer-api, the native
 # jazzer agent jar, and the JUnit Jupiter *API* (junit-jupiter-api 5.9.0)
 # + the platform launcher transitively — but NOT junit-jupiter-engine, the
@@ -35,7 +35,7 @@ guava = "33.7.2-android"
 # Launcher without at least one TestEngine" (#230). Used only by
 # :app:fuzzTest — never on any production runtime classpath. Verified latest
 # on Maven Central 2026-05-28.
-jazzer = "0.24.0"
+jazzer = "0.30.0"
 # JUnit Jupiter engine version for the :app:fuzzTest task. MUST track the
 # junit-jupiter-api version that jazzer-junit pins directly in its POM
 # (5.9.0 today) — a jupiter-api/jupiter-engine version skew can fail at
