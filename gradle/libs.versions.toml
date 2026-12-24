@@ -40,7 +40,7 @@ jazzer = "0.24.0"
 # junit-jupiter-api version that jazzer-junit pins directly in its POM
 # (5.9.0 today) — a jupiter-api/jupiter-engine version skew can fail at
 # runtime — so bump this together with `jazzer`. (#230)
-junitJupiter = "5.9.0"
+junitJupiter = "6.1.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
